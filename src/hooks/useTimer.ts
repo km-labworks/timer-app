@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 
 function useTimer() {
     const [remainingSeconds, setRemainingSeconds] = useState(0);
-    {/* タイマーが動作中かどうかを管理するための状態を追加  false=停止, true=動作中 */}
+    // タイマーが動作中かどうかを管理するための状態を追加  false=停止, true=動作中
     const [isRunning, setIsRunning] = useState(false);
 
     useEffect(() => {

@@ -57,10 +57,13 @@ function TimerPage() {
     {/* 入力された時間を秒に変換する */}
     const totalSeconds = Number(hours) * 3600 + Number(minutes) * 60 + Number(seconds);
 
+    const [isAlarmPlaying, setIsAlarmPlaying] = useState(false);
+
     {/* タイマーが開始されていて、残り時間が0で、タイマーが動作していない場合に、hasStartedをfalseにする */}
     useEffect(() => {
         if (hasStarted && remainingSeconds === 0 && !isRunning) {
             setHasStarted(false);
+            setIsAlarmPlaying(true);
 
             if (alarmSound.current) {
                 alarmSound.current.loop = true;
@@ -70,12 +73,15 @@ function TimerPage() {
     }, [hasStarted, remainingSeconds, isRunning]);
 
     const stopAlarm = () => {
-        if (alarmSound.current) {
+        if (!alarmSound.current) {
+            return;
+        }
             alarmSound.current.pause();//音を一時停止する
             alarmSound.current.currentTime = 0;//再生位置を最初に戻す
             alarmSound.current.loop = false;//繰り返し再生を解除する
+
+            setIsAlarmPlaying(false);
         }
-    };
 
     {/* 残り時間を時分秒に変換する */}
     const displayHours = Math.floor(remainingSeconds / 3600);
@@ -175,21 +181,29 @@ function TimerPage() {
                     <label htmlFor="seconds">秒</label>
                 </div>
             </div>
+            {/* エラーメッセージを表示するためのdiv要素を追加 */}
+            {errorMessage && (
+                <p className="error-message">{errorMessage} </p> 
+            )}
 
         {/* ボタンを配置するためのdiv要素を追加 操作ボタン */}
         <div className="button-area">
             <button
-                disabled={hasStarted || totalSeconds === 0}
+                disabled={hasStarted}
                 onClick={() => {
+                    if (!validateInput()) {
+                        return;
+                    }
                     setRemainingSeconds(totalSeconds);
                     setHasStarted(true);
                     setIsRunning(true);
+                    
                 }}
             >
                 開始
             </button>
-
             <button
+            //タイマーが開始されていない、または残り時間が0ならボタンを押せない↓
             disabled={!hasStarted || remainingSeconds === 0}
             onClick={() => {
                 setIsRunning(!isRunning);
@@ -201,27 +215,35 @@ function TimerPage() {
             <button
                 disabled={!hasStarted}
                 onClick={() => {
-                    stopAlarm();
-                    setIsRunning(false);//タイマーを停止する
+                    stopAlarm();//アラームを停止
+                    setIsRunning(false);//タイマーを停止
                     setRemainingSeconds(0);//タイマーを0にする
 
+                    // 入力欄を空にする
                     setHours("");
                     setMinutes("");
                     setSeconds("");
 
+                    // エラーメッセージをクリアする
+                    setErrorMessage("");
+
+                    //開始状態をリセット
                     setHasStarted(false);
                 }}
             >
                 キャンセル
             </button>
 
-            <button onClick={stopAlarm}>
+            <button
+                disabled={!isAlarmPlaying}
+                onClick={stopAlarm}
+            >
                 アラーム停止
             </button>
         </div>
         </main> 
     );
-}
+};
 
 export default TimerPage;
 
