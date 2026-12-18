@@ -1,3 +1,6 @@
+/*  タブメニューを表示するコンポーネント
+    画面を切り替える */
+
 type TabMenuProps = {
     currentPage: string;//現在表示しているページの状態を管理するための変数
     onChange: (page: string) => void;//タブが押されたときにAppへ「ページを変えて！」と伝える関数

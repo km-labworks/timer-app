@@ -1,3 +1,5 @@
+//タイマーそのものを管理する場所ではなく、画面を表示して操作する場所
+
 import { useEffect, useRef, useState } from "react";
 import useTimer from "../hooks/useTimer";
 //import type { Dispatch, SetStateAction } from "react";
@@ -246,5 +248,3 @@ function TimerPage() {
 };
 
 export default TimerPage;
-
-//タイマーそのものを管理する場所ではなく、画面を表示して操作する場所

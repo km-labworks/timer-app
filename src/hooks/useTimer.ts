@@ -1,3 +1,5 @@
+// タイマーの時間を管理する
+
 import { useEffect, useState } from "react";
 
 function useTimer() {

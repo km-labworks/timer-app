@@ -1,8 +1,19 @@
+//アラームを管理するページ
+
 import { useState } from "react";
+
+type Alarm = {
+    id: number;
+    hour: number;
+    minute: number;
+    enabled: boolean;
+}
 
 function AlarmPage() {
     const [hour, setHour] = useState("");
     const [minute, setMinute] = useState("");
+
+    const [alarms, setAlarms] = useState<Alarm[]>([]);
 
     const [errorMessage, setErrorMessage] = useState("");
 
@@ -27,6 +38,27 @@ function AlarmPage() {
 
         setErrorMessage("");
         return true;
+    };
+
+    const addAlarm = () => {
+        if (!validateInput()) {
+            return;
+        }
+
+        const newAlarm: Alarm = {
+            id: Date.now(),
+            hour: Number(hour),
+            minute: Number(minute),
+            enabled: true
+        };
+
+        setAlarms((currentAlarms) => [
+            ...currentAlarms,
+            newAlarm,
+        ]);
+
+        setHour("");
+        setMinute("");
     };
 
     return (
@@ -91,16 +123,26 @@ function AlarmPage() {
 
             <div className="button-area">
                 <button
-                    onClick={() => {
-                        if (!validateInput()) {
-                            return;
-                        }
-
-                        console.log("入力OK");
-                    }}
+                    onClick={addAlarm}
                 >
                     登録
                 </button>
+            </div>
+
+            <div className="alarm-list">
+                {alarms.map((alarm) => (
+                    <div key={alarm.id}>
+                        <span>
+                            {String(alarm.hour).padStart(2, "0")}
+                            :
+                            {String(alarm.minute).padStart(2, "0")}
+                        </span>
+
+                        <span>
+                            {alarm.enabled ? "ON" : "OFF"}
+                        </span>
+                    </div>
+                ))}
             </div>
         </main>
     );

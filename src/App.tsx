@@ -19,9 +19,17 @@ function App() {
                 currentPage = {currentPage}
                 onChange = {setCurrentPage}
             />
-            {currentPage === "timer" && <TimerPage/>}
-            {currentPage === "alarm" && <AlarmPage />}
-            {currentPage === "stopwatch" && <StopwatchPage />}
+            <div hidden={currentPage !== "timer"}>
+                <TimerPage />
+            </div>
+
+            <div hidden={currentPage !== "alarm"}>
+                <AlarmPage />
+            </div>
+            
+            <div hidden={currentPage !== "stopwatch"}>
+                <StopwatchPage />
+            </div>
         </>     
     );
 }
